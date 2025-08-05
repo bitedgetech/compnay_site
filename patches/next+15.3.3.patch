@@ -1,0 +1,19 @@
+diff --git a/node_modules/next/dist/build/webpack/config/blocks/base.js b/node_modules/next/dist/build/webpack/config/blocks/base.js
+index 5c78676..7a93557 100644
+--- a/node_modules/next/dist/build/webpack/config/blocks/base.js
++++ b/node_modules/next/dist/build/webpack/config/blocks/base.js
+@@ -107,7 +107,11 @@
+         // `node-fetch` has a bug that causes it to import `encoding` before it
+         // aliases it, so we need to ignore it.
+         // https://github.com/node-fetch/node-fetch/issues/1861
+-        new _webpack.IgnorePlugin({ resourceRegExp: /^encoding$/ })
++        new _webpack.IgnorePlugin({ resourceRegExp: /^encoding$/ }),
++        // Suppress `async_hooks` `Module not found` errors in React/Next.js environments.
++        // The `async_hooks` module is Node.js specific and is not available in the browser.
++        // When libraries meant for server-side use are bundled for the client, they can
++        // sometimes attempt to import this module, leading to build failures.
++        new _webpack.IgnorePlugin({ resourceRegExp: /^async_hooks$/ })
+     ]
+         .concat(plugins)
+         .filter(Boolean);
+
